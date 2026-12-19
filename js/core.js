@@ -6,7 +6,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.1.1';
 
   /* Presets. Sizes verified 2026-12-19 against official sources:
      - HKSAR passport / DI: Immigration Department photo requirements

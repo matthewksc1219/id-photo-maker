@@ -1,4 +1,6 @@
-# IdPhotoMaker v1.1.0
+# PhotoCert Studio v1.1.1
+
+> The name "PhotoCert Studio" passed a quick web check with no exact same-name product found; this is not a legal trademark search — check Hong Kong trademarks, domains and social accounts before formal adoption. A public pilot link is deployed (Cloudflare Pages free plan).
 
 A free WebApp (PWA) that makes ID photos on your own device: crop and align, replace the background with a plain colour, check the spec, and lay out print sheets. **Photos are processed entirely on your device — never uploaded or stored.** No account, no watermark. The free version has clearly labelled, closable demo ad slots (no real ads, no tracking); the paid no-ads switch is a reserved demo.
 

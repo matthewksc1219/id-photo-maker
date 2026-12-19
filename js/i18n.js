@@ -7,7 +7,7 @@
   'use strict';
   var STRINGS = {
   'zh-Hant': {
-    appName: '證件相製作', appTagline: '喺自己部機整證件相，相片唔上傳、唔儲存',
+    appName: '一影即證', appTagline: '喺自己部機整證件相，相片唔上傳、唔儲存',
     modeSimple: '一般模式', modeAdvanced: '進階模式',
     step1: '揀用途', step2: '影相／揀相', step3: '對位同下載',
     back: '上一步', next: '下一步', startOver: '重新開始',
@@ -74,7 +74,7 @@
     paidHint: '示範開關：開咗即隱藏全部廣告位。正式付費版未推出，唔會收集付款資料。'
   },
   'zh-CN': {
-    appName: '证件照制作', appTagline: '在自己设备上制作证件照，照片不上传、不储存',
+    appName: '一影即证', appTagline: '在自己设备上制作证件照，照片不上传、不储存',
     modeSimple: '一般模式', modeAdvanced: '进阶模式',
     step1: '选择用途', step2: '拍照／选照片', step3: '对位与下载',
     back: '上一步', next: '下一步', startOver: '重新开始',
@@ -141,7 +141,7 @@
     paidHint: '示范开关：开启即隐藏全部广告位。正式付费版未推出，不会收集付款资料。'
   },
   'en': {
-    appName: 'ID Photo Maker', appTagline: 'Make ID photos on your own device — photos are never uploaded or stored',
+    appName: 'PhotoCert Studio', appTagline: 'Make ID photos on your own device — photos are never uploaded or stored',
     modeSimple: 'Simple mode', modeAdvanced: 'Advanced mode',
     step1: 'Choose purpose', step2: 'Take / pick photo', step3: 'Align & download',
     back: 'Back', next: 'Next', startOver: 'Start over',

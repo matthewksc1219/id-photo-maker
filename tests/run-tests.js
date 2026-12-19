@@ -139,10 +139,10 @@ eq(Core.layoutSheet(Core.paperById('3r'), 200, 200, 5, 3), null, 'oversize photo
   });
 })();
 
-/* Ad monetisation architecture (v1.1.0): demo slots only */
+/* Ad monetisation architecture (v1.1.1): demo slots only */
 (function () {
   const fs = require('fs'), path = require('path');
-  eq(Core.VERSION, '1.1.0', 'version 1.1.0');
+  eq(Core.VERSION, '1.1.1', 'version 1.1.1');
   eq(Core.ADS_CONFIG.publisherId, '', 'no fake publisher id');
   ok(Core.ADS_CONFIG.enabled === true && Core.ADS_CONFIG.demoOnly === true,
     'ads config enabled demo-only');

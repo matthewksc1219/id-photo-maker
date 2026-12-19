@@ -22,7 +22,7 @@ const w=dom.window;
 for(const f of ['js/core.js','js/i18n.js','js/app.js']) w.eval(fs.readFileSync(path.join(ROOT,f),'utf8'));
 const d=w.document;
 ok(d.querySelectorAll('.preset-card').length===11,'11 preset cards');
-ok(d.querySelector('h1').textContent.includes('證件相'),'default zh-Hant');
+ok(d.querySelector('h1').textContent.includes('一影即證'),'default zh-Hant');
 ok(d.getElementById('panel1').hidden===false,'panel1 visible');
 // receipt warning
 d.querySelector('[data-preset="home-return-print"]').click();
@@ -44,7 +44,7 @@ ok(/^\d+\.\d$/.test(d.getElementById('headMm').textContent),'head mm '+d.getElem
 ok(d.getElementById('sheetCount').textContent==='4','4R sheet count 4');
 // language switch
 const sel=d.getElementById('langSel');
-for(const [lang,needle] of [['zh-CN','证件照'],['en','ID Photo'],['zh-Hant','證件相']]){
+for(const [lang,needle] of [['zh-CN','一影即证'],['en','PhotoCert Studio'],['zh-Hant','一影即證']]){
   sel.value=lang; sel.dispatchEvent(new w.Event('change'));
   ok(d.querySelector('h1').textContent.includes(needle),'lang '+lang);
 }

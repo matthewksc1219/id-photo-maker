@@ -167,8 +167,8 @@ def main():
             check(im.size == (1200, 1800), f'sheet JPEG px {im.size}')
 
         # Language switch x3
-        for lang, needle in [('zh-CN', '证件照制作'), ('en', 'ID Photo Maker'),
-                             ('zh-Hant', '證件相製作')]:
+        for lang, needle in [('zh-CN', '一影即证'), ('en', 'PhotoCert Studio'),
+                             ('zh-Hant', '一影即證')]:
             page.select_option('#langSel', lang)
             page.wait_for_timeout(300)
             check(needle in page.locator('h1').inner_text(), f'lang {lang}')

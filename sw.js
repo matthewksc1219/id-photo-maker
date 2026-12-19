@@ -1,6 +1,6 @@
 /* IdPhotoMaker service worker — caches the app shell only.
    Photos are never cached, stored or sent anywhere. MIT. */
-var CACHE = 'idphoto-maker-v1.1.0';
+var CACHE = 'photocert-studio-v1.1.1';
 var SHELL = [
   '.', 'index.html', 'css/app.css', 'js/core.js', 'js/i18n.js', 'js/app.js',
   'manifest.webmanifest', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png'
