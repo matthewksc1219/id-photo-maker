@@ -44,7 +44,7 @@ ok(/^\d+\.\d$/.test(d.getElementById('headMm').textContent),'head mm '+d.getElem
 ok(d.getElementById('sheetCount').textContent==='4','4R sheet count 4');
 // language switch
 const sel=d.getElementById('langSel');
-for(const [lang,needle] of [['zh-CN','一影即证'],['en','PhotoCert Studio'],['zh-Hant','一影即證']]){
+for(const [lang,needle] of [['zh-CN','一影即证 PhotoCert Studio by LightSalt'],['en','PhotoCert Studio by LightSalt'],['zh-Hant','一影即證 PhotoCert Studio by LightSalt']]){
   sel.value=lang; sel.dispatchEvent(new w.Event('change'));
   ok(d.querySelector('h1').textContent.includes(needle),'lang '+lang);
 }

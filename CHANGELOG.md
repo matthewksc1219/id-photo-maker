@@ -1,5 +1,8 @@
 # Changelog
 
+## 未發布 — 2026-12-19
+- 英文名更新為「PhotoCert Studio by LightSalt」，全名「一影即證 PhotoCert Studio by LightSalt」（中文主名）：程式標題／meta、manifest name（short_name 保持「一影即證」）、三語 appName（繁「一影即證 PhotoCert Studio by LightSalt」／簡「一影即证 PhotoCert Studio by LightSalt」／英「PhotoCert Studio by LightSalt」）、README 三語及品牌文件同步；GitHub 倉庫名、部署 URL 與程式識別碼不變。
+
 ## v1.1.1 — 2026-12-19
 - 定名「一影即證 PhotoCert Studio」（繁「一影即證」／簡「一影即证」／英「PhotoCert Studio」）：程式標題、三語字串、manifest、README 三語同步改名；GitHub 倉庫名保留 id-photo-maker。名稱只做快速網上查核（未見完全同名同類），唔係法律查冊，正式採用前查商標／域名／社交帳號。
 - 圖示保留：現圖示係人像框圖案、冇文字，唔受改名影響，唔使重新生成。
