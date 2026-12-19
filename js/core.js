@@ -6,7 +6,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var VERSION = '1.1.1';
+  var VERSION = '1.1.2';
 
   /* Presets. Sizes verified 2026-12-19 against official sources:
      - HKSAR passport / DI: Immigration Department photo requirements
@@ -329,26 +329,8 @@
     return out;
   }
 
-  /* Ad monetisation architecture (demo slots only in v1.1.0).
-     No publisher id, no third-party ad script, no tracking is loaded.
-     Real ads (e.g. AdSense) may only be connected after the owner
-     applies, passes review and approves each placement. */
-  var ADS_CONFIG = { enabled: true, publisherId: '', demoOnly: true };
-
-  /* Ads show only in the free tier and never in accessibility modes:
-     large/extra-large font (elderly), high contrast or reduced motion
-     (SEN low-stimulation / focus) all hide every slot. */
-  function shouldShowAds(settings, config) {
-    var c = config || ADS_CONFIG, s = settings || {};
-    if (!c.enabled) return false;
-    if (s.paid || s.adClosed) return false;
-    if (s.font && s.font !== 'normal') return false;
-    if (s.contrast || s.motion) return false;
-    return true;
-  }
-
   return {
-    VERSION: VERSION, ADS_CONFIG: ADS_CONFIG, shouldShowAds: shouldShowAds, PRESETS: PRESETS, PAPERS: PAPERS,
+    VERSION: VERSION, PRESETS: PRESETS, PAPERS: PAPERS,
     presetById: presetById, paperById: paperById,
     mmToPx: mmToPx, pxToMm: pxToMm, exportPx: exportPx, cropAspect: cropAspect,
     headHeightMm: headHeightMm, layoutSheet: layoutSheet,

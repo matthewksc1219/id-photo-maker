@@ -1,4 +1,4 @@
-/* IdPhotoMaker DOM tests (jsdom) — UI wiring incl. demo ad slots.
+/* IdPhotoMaker DOM tests (jsdom) — UI wiring, ad-free version.
    Usage: NODE_PATH=<node_modules containing jsdom> node tests/dom_test.js */
 const fs=require('fs'), path=require('path');
 let JSDOM;
@@ -59,45 +59,27 @@ radio.checked=true; radio.dispatchEvent(new w.Event('change'));
 ok(d.getElementById('bgOptions').hidden===false,'bg options show');
 ok(w.__idPhoto.state.maskReady===true,'mask computed');
 
-// --- demo ad slots + paid switch (v1.1.0) ---
-const slots=[...d.querySelectorAll('.ad-slot')];
-ok(slots.length===2,'two ad slots (completion + footer)');
-ok(slots.every(el=>el.hidden===false),'ad slots visible in free normal mode');
-ok(slots.every(el=>el.querySelector('.ad-label').textContent.includes('示範位')),'ad slots labelled demo zh-Hant');
-ok(slots.every(el=>!el.querySelector('a')&&!el.querySelector('iframe')&&!el.querySelector('script')),'ad slots have no link/iframe/script');
-const saved=()=>JSON.parse(w.localStorage.getItem('idphoto-settings')||'{}');
-// close -> all hidden + persisted + restore offered
-slots[0].querySelector('.ad-close').click();
-ok(slots.every(el=>el.hidden===true),'close hides all ad slots');
-ok(saved().adClosed===true,'adClosed persisted');
-ok(d.getElementById('adRestoreBtn').hidden===false,'restore button offered');
-d.getElementById('adRestoreBtn').click();
-ok(slots.every(el=>el.hidden===false),'restore shows ad slots again');
-ok(saved().adClosed===false,'adClosed cleared persisted');
-// paid switch -> hide all + persisted, off -> back
-const paid=d.getElementById('paidChk');
-paid.click();
-ok(slots.every(el=>el.hidden===true),'paid switch hides all ad slots');
-ok(saved().paid===true,'paid persisted');
-paid.click();
-ok(slots.every(el=>el.hidden===false),'paid off shows ad slots again');
-// accessibility modes auto-hide
+// --- ad-free version (v1.1.2): no slots, no paid switch, advanced open ---
+ok(d.querySelectorAll('.ad-slot').length===0,'no ad slots in DOM');
+ok(d.getElementById('paidChk')===null,'no paid/no-ads switch');
+ok(d.getElementById('adRestoreBtn')===null,'no ad restore button');
+ok(!('paid' in w.__idPhoto.settings) && !('adClosed' in w.__idPhoto.settings),'no paid/adClosed settings');
+ok(!('applyAds' in w.__idPhoto),'no applyAds hook');
+ok(d.querySelector('footer').textContent.includes('冇廣告版'),'footer ad-free zh-Hant');
 const fontSel=d.getElementById('fontSel');
 fontSel.value='large'; fontSel.dispatchEvent(new w.Event('change'));
-ok(slots.every(el=>el.hidden===true),'large font hides ad slots');
+ok(d.documentElement.dataset.font==='large','large font still works');
 fontSel.value='normal'; fontSel.dispatchEvent(new w.Event('change'));
-ok(slots.every(el=>el.hidden===false),'normal font shows ad slots again');
 const contrast=d.getElementById('contrastChk'); contrast.click();
-ok(slots.every(el=>el.hidden===true),'high contrast hides ad slots');
+ok(d.documentElement.dataset.contrast==='high','high contrast still works');
 contrast.click();
 const motion=d.getElementById('motionChk'); motion.click();
-ok(slots.every(el=>el.hidden===true),'reduce motion hides ad slots');
+ok(d.documentElement.dataset.motion==='reduce','reduce motion still works');
 motion.click();
-ok(slots.every(el=>el.hidden===false),'accessibility modes off shows ad slots');
-// ad label follows language
 sel.value='en'; sel.dispatchEvent(new w.Event('change'));
-ok(slots[0].querySelector('.ad-label').textContent.includes('demo'),'ad label English');
+ok(d.querySelector('footer').textContent.includes('Ad-free'),'footer ad-free en');
 sel.value='zh-Hant'; sel.dispatchEvent(new w.Event('change'));
+ok(d.getElementById('advancedPanel').hidden===false,'advanced mode open without paywall');
 
 // font/contrast settings persist
 const font=d.getElementById('fontSel'); font.value='xl'; font.dispatchEvent(new w.Event('change'));

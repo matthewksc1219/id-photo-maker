@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.1.2 — 2026-12-19
+- 冇廣告版（Kenny 2026-12-19 22:59 定案）：任何人都可以用。移除完成頁同頁尾廣告示範位、付費版去廣告開關、`ADS_CONFIG`／`shouldShowAds`／`applyAds` 同相關 CSS／i18n 字串；唔賣廣告、冇預留廣告位、冇付費牆，一般模式同進階模式全部開放。README 三語、平台建議、私隱說明同步改為冇廣告版聲明；測試改為斷言冇廣告位／AdSense／去廣告開關。
+
 ## 未發布 — 2026-12-19
 - 英文名更新為「PhotoCert Studio by LightSalt」，全名「一影即證 PhotoCert Studio by LightSalt」（中文主名）：程式標題／meta、manifest name（short_name 保持「一影即證」）、三語 appName（繁「一影即證 PhotoCert Studio by LightSalt」／簡「一影即证 PhotoCert Studio by LightSalt」／英「PhotoCert Studio by LightSalt」）、README 三語及品牌文件同步；GitHub 倉庫名、部署 URL 與程式識別碼不變。
 

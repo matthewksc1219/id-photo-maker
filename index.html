@@ -10,6 +10,25 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="css/app.css">
+<style id="overflow-guard">
+/* 移動端溢出防護（2026-12-19 統一標準）：唔畀任何元素撐闊頁面 */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+input[type="file"]{width:100%}
+label{max-width:100%}
+.modalbox,.dialog,[role="dialog"]{max-width:calc(100vw - 24px)}
+.bottom-nav,.bottomnav,.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:768px){
+  input,select,textarea{font-size:max(16px,1em) !important} /* 防 iOS 聚焦自動放大 */
+  header,.topbar,.headtools{flex-wrap:wrap}
+  .table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -48,10 +67,7 @@
     <label class="check"><input type="checkbox" id="contrastChk"> <span data-i18n="contrastMode">高對比</span></label>
     <label class="check"><input type="checkbox" id="motionChk"> <span data-i18n="reduceMotion">減少動畫</span></label>
     <button id="readBtn" type="button" class="btn ghost" data-i18n="readAloud">朗讀呢頁</button>
-    <label class="check"><input type="checkbox" id="paidChk"> <span data-i18n="paidLabel">付費版（去廣告＋進階功能）</span></label>
-    <button id="adRestoreBtn" type="button" class="btn ghost" data-i18n="adRestore" hidden>重新顯示廣告位</button>
   </div>
-  <p class="hint" data-i18n="paidHint"></p>
   <p id="readMsg" class="hint" role="status"></p>
 </details>
 
@@ -220,11 +236,6 @@
     <button type="button" class="btn ghost big" id="startOverBtn" data-i18n="startOver">重新開始</button>
   </div>
 
-  <aside class="ad-slot" aria-label="Advertisement">
-    <button type="button" class="ad-close" data-i18n-aria="adClose" aria-label="關閉廣告位">✕</button>
-    <p class="ad-label" data-i18n="adLabel">廣告（示範位）</p>
-    <p class="ad-body" data-i18n="adBody"></p>
-  </aside>
 </section>
 
 <!-- Advanced -->
@@ -267,11 +278,6 @@
 </section>
 </main>
 
-  <aside class="ad-slot ad-slot-footer" aria-label="Advertisement">
-    <button type="button" class="ad-close" data-i18n-aria="adClose" aria-label="關閉廣告位">✕</button>
-    <p class="ad-label" data-i18n="adLabel">廣告（示範位）</p>
-    <p class="ad-body" data-i18n="adBody"></p>
-  </aside>
 
 <footer><p data-i18n="footerNote"></p></footer>
 
@@ -282,7 +288,7 @@
 <!-- update-check:start -->
 <script>
 (function(){try{
-var CUR="1.1.1",REPO="matthewksc1219/id-photo-maker",REMOTE=1;
+var CUR="1.1.2",REPO="matthewksc1219/id-photo-maker",REMOTE=1;
 var K="uc2_"+REPO.replace(/\W/g,"_");
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
 function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}

@@ -66,12 +66,8 @@
     contrastMode: '高對比', reduceMotion: '減少動畫', readAloud: '朗讀呢頁', stopRead: '停止朗讀',
     readUnsupported: '呢部裝置唔支援朗讀功能。',
     langLabel: '語言', settings: '顯示設定',
-    footerNote: '本工具免費版有清楚標示嘅示範廣告位（可關閉），無帳號、無水印。規格以入境事務處、運輸署同香港中旅社最新公布為準。',
+    footerNote: '本工具冇廣告版，任何人都可以用，無帳號、無水印。規格以入境事務處、運輸署同香港中旅社最新公布為準。',
     kbRange: '檔案會自動壓縮到規格範圍', done: '完成', processing: '處理中…',
-    adLabel: '廣告（示範位）', adBody: '呢度係預留廣告位示範，而家冇真廣告、冇追蹤、唔會連去任何廣告商。',
-    adClose: '關閉廣告位', adRestore: '重新顯示廣告位',
-    paidLabel: '付費版（去廣告＋進階功能）',
-    paidHint: '示範開關：開咗即隱藏全部廣告位。正式付費版未推出，唔會收集付款資料。'
   },
   'zh-CN': {
     appName: '一影即证 PhotoCert Studio by LightSalt', appTagline: '在自己设备上制作证件照，照片不上传、不储存',
@@ -133,12 +129,8 @@
     contrastMode: '高对比', reduceMotion: '减少动画', readAloud: '朗读本页', stopRead: '停止朗读',
     readUnsupported: '这部设备不支持朗读功能。',
     langLabel: '语言', settings: '显示设置',
-    footerNote: '本工具免费版有清楚标示的示范广告位（可关闭），无帐号、无水印。规格以入境事务处、运输署和香港中旅社最新公布为准。',
+    footerNote: '本工具没有广告版，任何人都可以用，无帐号、无水印。规格以入境事务处、运输署和香港中旅社最新公布为准。',
     kbRange: '文件会自动压缩到规格范围', done: '完成', processing: '处理中…',
-    adLabel: '广告（示范位）', adBody: '这里是预留广告位示范，现在没有真广告、没有追踪、不会连去任何广告商。',
-    adClose: '关闭广告位', adRestore: '重新显示广告位',
-    paidLabel: '付费版（去广告＋进阶功能）',
-    paidHint: '示范开关：开启即隐藏全部广告位。正式付费版未推出，不会收集付款资料。'
   },
   'en': {
     appName: 'PhotoCert Studio by LightSalt', appTagline: 'Make ID photos on your own device — photos are never uploaded or stored',
@@ -200,12 +192,8 @@
     contrastMode: 'High contrast', reduceMotion: 'Reduce motion', readAloud: 'Read this page aloud', stopRead: 'Stop reading',
     readUnsupported: 'This device does not support read-aloud.',
     langLabel: 'Language', settings: 'Display settings',
-    footerNote: 'Free version with a clearly labelled demo ad slot (closable); no account, no watermark. Specs follow the latest Immigration Department, Transport Department and CTSHK announcements.',
+    footerNote: 'Ad-free version for everyone; no account, no watermark. Specs follow the latest Immigration Department, Transport Department and CTSHK announcements.',
     kbRange: 'The file is compressed into the spec range automatically', done: 'Done', processing: 'Processing…',
-    adLabel: 'Advertisement (demo slot)', adBody: 'This is a reserved demo ad slot. There are no real ads, no tracking, and no connection to any advertiser.',
-    adClose: 'Close ad slot', adRestore: 'Show ad slot again',
-    paidLabel: 'Paid version (no ads + advanced features)',
-    paidHint: 'Demo switch: turning it on hides every ad slot. The paid version is not launched yet and no payment details are collected.'
   }
   };
   /* Fix accidental non-English token in English receipt warning. */

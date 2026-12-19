@@ -1,12 +1,12 @@
 /* IdPhotoMaker app — all photo processing is local (Canvas). No uploads,
-   no photo storage. Only display settings (incl. demo ad / paid switches)
-   persist in localStorage. No ad network or tracking is loaded. MIT. */
+   no photo storage. Only display settings persist in localStorage.
+   Ad-free for everyone: no ad network or tracking is loaded. MIT. */
 (function () {
   'use strict';
   var Core = window.IdPhotoCore, I18n = window.IdPhotoI18n;
   var $ = function (id) { return document.getElementById(id); };
 
-  var settings = { lang: 'zh-Hant', mode: 'simple', font: 'normal', contrast: false, motion: false, paid: false, adClosed: false };
+  var settings = { lang: 'zh-Hant', mode: 'simple', font: 'normal', contrast: false, motion: false };
   try {
     var saved = JSON.parse(localStorage.getItem('idphoto-settings') || '{}');
     Object.keys(settings).forEach(function (k) { if (saved[k] != null) settings[k] = saved[k]; });
@@ -336,14 +336,6 @@
     document.querySelectorAll('.advanced-only').forEach(function (el) { el.hidden = !adv; });
     $('modeSimpleBtn').classList.toggle('active', !adv);
     $('modeAdvancedBtn').classList.toggle('active', adv);
-    applyAds();
-  }
-  /* Demo ad slots + paid (no-ads) switch. No ad network is loaded. */
-  function applyAds() {
-    var show = Core.shouldShowAds(settings);
-    document.querySelectorAll('.ad-slot').forEach(function (el) { el.hidden = !show; });
-    $('paidChk').checked = !!settings.paid;
-    $('adRestoreBtn').hidden = !(settings.adClosed && !settings.paid);
   }
   function goStep(n) {
     state.step = n;
@@ -418,17 +410,6 @@
   });
   $('motionChk').addEventListener('change', function (e) {
     settings.motion = e.target.checked; saveSettings(); applySettings();
-  });
-  $('paidChk').addEventListener('change', function (e) {
-    settings.paid = e.target.checked; saveSettings(); applyAds();
-  });
-  document.querySelectorAll('.ad-close').forEach(function (b) {
-    b.addEventListener('click', function () {
-      settings.adClosed = true; saveSettings(); applyAds();
-    });
-  });
-  $('adRestoreBtn').addEventListener('click', function () {
-    settings.adClosed = false; saveSettings(); applyAds();
   });
   var speaking = false;
   $('readBtn').addEventListener('click', function () {
@@ -615,5 +596,5 @@
     navigator.serviceWorker.register('sw.js').catch(function () {});
   }
   /* Test hook (used by automated browser tests; no photo data exposed). */
-  window.__idPhoto = { state: state, settings: settings, core: Core, goStep: goStep, selectPreset: selectPreset, applyAds: applyAds };
+  window.__idPhoto = { state: state, settings: settings, core: Core, goStep: goStep, selectPreset: selectPreset };
 })();

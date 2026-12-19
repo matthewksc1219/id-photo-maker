@@ -139,39 +139,27 @@ eq(Core.layoutSheet(Core.paperById('3r'), 200, 200, 5, 3), null, 'oversize photo
   });
 })();
 
-/* Ad monetisation architecture (v1.1.1): demo slots only */
+/* Ad-free version (v1.1.2, 2026-12-19): no ad slots, no AdSense,
+   no paid/no-ads switch, no paywall. Advanced mode stays open. */
 (function () {
   const fs = require('fs'), path = require('path');
-  eq(Core.VERSION, '1.1.1', 'version 1.1.1');
-  eq(Core.ADS_CONFIG.publisherId, '', 'no fake publisher id');
-  ok(Core.ADS_CONFIG.enabled === true && Core.ADS_CONFIG.demoOnly === true,
-    'ads config enabled demo-only');
-  const base = { font: 'normal', contrast: false, motion: false, paid: false, adClosed: false };
-  ok(Core.shouldShowAds(base) === true, 'free normal mode shows demo slot');
-  ok(Core.shouldShowAds({ ...base, paid: true }) === false, 'paid hides ads');
-  ok(Core.shouldShowAds({ ...base, adClosed: true }) === false, 'closed hides ads');
-  ok(Core.shouldShowAds({ ...base, font: 'large' }) === false, 'large font hides ads');
-  ok(Core.shouldShowAds({ ...base, font: 'xl' }) === false, 'xl font hides ads');
-  ok(Core.shouldShowAds({ ...base, contrast: true }) === false, 'high contrast hides ads');
-  ok(Core.shouldShowAds({ ...base, motion: true }) === false, 'reduce motion hides ads');
-  ok(Core.shouldShowAds(base, { enabled: false, publisherId: '' }) === false,
-    'config disabled hides ads');
+  eq(Core.VERSION, '1.1.2', 'version 1.1.2');
+  ok(!('ADS_CONFIG' in Core), 'no ADS_CONFIG');
+  ok(!('shouldShowAds' in Core), 'no shouldShowAds');
   ['adLabel', 'adBody', 'adClose', 'adRestore', 'paidLabel', 'paidHint'].forEach(k =>
-    ok(I18n.LANGS.every(l => (I18n.STRINGS[l][k] || '').length > 0), 'i18n ' + k + ' x3'));
-  ok(I18n.STRINGS['zh-Hant'].adLabel.includes('示範位'), 'zh-Hant ad label says demo');
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  ok((html.match(/class="ad-slot/g) || []).length >= 2, 'ad slots in completion + footer');
-  ok(html.includes('data-i18n="adLabel"'), 'ad slot labelled in markup');
-  ok(html.includes('id="paidChk"'), 'paid switch in settings');
-  ok(!/ad-slot[^>]*>/.test(html.split('id="editor"')[0].split('panel3')[1] || ''),
-    'no ad slot before editor canvas');
-  /* No third-party ad/tracking code anywhere in shipped code files. */
-  const banned = /googlesyndication|adsbygoogle|doubleclick|ca-pub-|pagead|google-analytics|gtag\(|connect\.facebook|hotjar/i;
-  ['index.html', 'sw.js', 'css/app.css', 'js/core.js', 'js/i18n.js', 'js/app.js'].forEach(f => {
+    ok(I18n.LANGS.every(l => !(k in I18n.STRINGS[l])), 'no i18n ' + k));
+  ok(I18n.STRINGS['zh-Hant'].footerNote.includes('冇廣告版'), 'zh-Hant footer ad-free');
+  ok(I18n.STRINGS.en.footerNote.includes('Ad-free'), 'en footer ad-free');
+  const shipped = ['index.html', 'sw.js', 'css/app.css', 'js/core.js', 'js/i18n.js', 'js/app.js'];
+  const banned = /adsense|adSlot|ad-slot|adLabel|paidChk|adRestoreBtn|shouldShowAds|ADS_CONFIG|applyAds|adClosed|示範位|示范位|去廣告|去广告|googlesyndication|adsbygoogle|doubleclick|ca-pub-|pagead|google-analytics|gtag\(|connect\.facebook|hotjar/i;
+  shipped.forEach(f => {
     const s = fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-    ok(!banned.test(s), 'no third-party ad/tracking strings in ' + f);
+    ok(!banned.test(s), 'no ad/paid/tracking strings in ' + f);
     ok(!/<script[^>]+src="https?:/i.test(s), 'no external script in ' + f);
   });
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  ok(html.includes('id="modeAdvancedBtn"') && html.includes('id="advancedPanel"'),
+    'advanced mode retained, not paywalled');
 })();
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

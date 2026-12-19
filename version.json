@@ -1,10 +1,10 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "released": "2026-12-19",
   "url": "https://github.com/matthewksc1219/id-photo-maker",
   "notes": {
-    "zh-Hant": "加入新版本提示：發現更新會溫和提醒，可稍後或跳過。",
-    "zh-Hans": "加入新版本提示：发现更新会温和提醒，可稍后或跳过。",
-    "en": "Adds gentle update notifications with remind-later and skip options."
+    "zh-Hant": "改為冇廣告版，任何人都可以用；移除廣告位同付費開關，全部功能照常開放。",
+    "zh-Hans": "改为没有广告版，任何人都可以用；移除广告位和付费开关，全部功能照常开放。",
+    "en": "Now an ad-free version for everyone; ad slots and the paid switch are removed, all features remain open."
   }
 }

@@ -66,7 +66,7 @@ console.log('i18n ok:', I.LANGS.join('/'), base.split(',').length, 'keys');
     print('== 4. Package ==')
     os.makedirs(OUT, exist_ok=True)
     zpath = os.path.join(OUT, 'IdPhotoMaker.zip')
-    manifest = {'app': 'PhotoCertStudio', 'version': '1.1.1',
+    manifest = {'app': 'PhotoCertStudio', 'version': '1.1.2',
                 'built': datetime.now(timezone.utc).isoformat(), 'files': []}
     with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
         for rel in files():

@@ -1,8 +1,8 @@
-# PhotoCert Studio by LightSalt v1.1.1
+# PhotoCert Studio by LightSalt v1.1.2
 
 > The name "PhotoCert Studio by LightSalt" (Chinese main name: 一影即證) passed a quick web check with no exact same-name product found; this is not a legal trademark search — check Hong Kong trademarks, domains and social accounts before formal adoption. A public pilot link is deployed (Cloudflare Pages free plan).
 
-A free WebApp (PWA) that makes ID photos on your own device: crop and align, replace the background with a plain colour, check the spec, and lay out print sheets. **Photos are processed entirely on your device — never uploaded or stored.** No account, no watermark. The free version has clearly labelled, closable demo ad slots (no real ads, no tracking); the paid no-ads switch is a reserved demo.
+A free WebApp (PWA) that makes ID photos on your own device: crop and align, replace the background with a plain colour, check the spec, and lay out print sheets. **Photos are processed entirely on your device — never uploaded or stored.** No account, no watermark. Ad-free, free of charge, and open for everyone to use, with all features open.
 
 [繁體中文](README.md) · [简体中文](README.zh-CN.md)
 
@@ -23,11 +23,11 @@ Add to Home Screen: iPhone Safari Share → Add to Home Screen; Android Chrome m
 ## Modes and accessibility
 Simple mode is three large steps; Advanced mode adds custom mm/DPI sizes, background colour and tolerance, edge brush, light adjustment, batch multi-size export, sheet parameters, and a spec database with official links. Traditional Chinese (default) / Simplified Chinese / English switch instantly; three font sizes, high contrast, reduced motion, keyboard operation, screen-reader labels, Cantonese read-aloud where supported.
 
-## Ads and paid version (demo architecture)
-The free version reserves ad slots on the completion step and in the footer, clearly labelled "Advertisement (demo slot)", closable and remembered, never covering the editor or download buttons; large/extra-large font, high contrast and reduced-motion modes hide them automatically. These are demo slots only: no AdSense publisher id is filled in, no third-party ad script is loaded, and there is no tracking or external connection. Settings include a demo "Paid version (no ads + advanced features)" switch that hides every slot; its state is stored only on the device, with no real payment and no payment details collected. Real ads will only be connected after Kenny personally applies, passes review and approves each placement; before any real charging, business registration/tax and Stripe/store in-app purchase must be sorted out.
+## Ad-free version
+This is an ad-free version, free of charge and open for everyone to use: no advertising is sold, no ad slots are reserved, there is no paid switch and no paywall locking features; Simple and Advanced modes are fully open. No third-party ad script, no tracking, no external connection.
 
 ## Privacy
-No backend, no third-party CDN. Photos are handled only in browser Canvas and never stored; exports are redrawn on canvas, stripping EXIF location data. Only display settings (language, font, ad-slot closed, paid demo switch, etc.) persist in localStorage. See [docs/PRIVACY.md](docs/PRIVACY.md).
+No backend, no third-party CDN. Photos are handled only in browser Canvas and never stored; exports are redrawn on canvas, stripping EXIF location data. Only display settings (language, mode, font, high contrast, reduced motion, etc.) persist in localStorage. See [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ## Development
 ```bash
