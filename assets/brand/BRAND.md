@@ -1,8 +1,7 @@
-# 一影即證 / PhotoCert Studio
+# 證件相一影即證 / ID Photo Maker
 
-- 定名（2026-12-19 Kenny 拍板）：繁體「一影即證」、簡體「一影即证」、英文「PhotoCert Studio」
-- 查核狀態：快速網上搜尋未見完全同名同類產品；唔係法律查冊，正式採用前查香港商標、域名同社交帳號
-- 圖示概念：人像框（深海綠 #0b6e63 底、白框人像），圖案冇文字，改名唔使重新生成
-- 設計方向：青綠簡潔，步驟圖大
-- 圖示檔：assets/icon.svg、icon-192.png、icon-512.png；assets/brand/ 多尺寸
-- GitHub 倉庫名保留 id-photo-maker（私人），唔跟品牌改名
+- 名稱狀態：Kenny 2026-12-19 批准推薦名（公開採用前仍須查商標／域名／社交帳號）
+- 圖示概念：人像框＋裁切角標（#0D9488 → #5EEAD4）
+- 圖示版：v2 概念插圖版（取代 v1 首字版）
+- 圖示檔：icon.svg（本資料夾，隨 GitHub 上載）、icon-512.png / icon-192.png / icon-64.png（本地生成，PNG 待打包流程同步）
+- 總表：~/workspace/goals/goal-8/files/程式名稱圖示設計總表.md
